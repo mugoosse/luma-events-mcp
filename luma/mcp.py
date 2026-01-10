@@ -13,6 +13,9 @@ from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel
 
 
+MCP_TRANSPORT = os.environ.get("MCP_TRANSPORT", "stdio")
+
+
 class Guest(BaseModel):
     """A guest to invite to an event."""
 
@@ -310,10 +313,5 @@ async def get_all_past_guests() -> list[Guest]:
     return list(guests_by_email.values())
 
 
-def main():
-    """Run the MCP server."""
-    mcp.run(transport="stdio")
-
-
-if __name__ == "__main__":
-    main()
+def run_mcp_server():
+    mcp.run(transport=MCP_TRANSPORT)
