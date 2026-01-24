@@ -23,13 +23,12 @@ Add to your MCP client config:
     "luma-events": {
       "command": "uv",
       "args": [
+        "--directory",
+        "/path/to/luma",
         "run",
-        "--frozen",
-        "--with",
-        "mcp[cli]",
-        "mcp",
-        "run",
-        "/path/to/luma.py"
+        "python",
+        "-m",
+        "luma"
       ],
       "env": {
         "LUMA_API_KEY": "your-api-key"

@@ -12,7 +12,6 @@ import httpx
 from mcp.server.fastmcp import FastMCP
 from pydantic import BaseModel
 
-
 MCP_TRANSPORT = os.environ.get("MCP_TRANSPORT", "stdio")
 
 
@@ -26,14 +25,8 @@ class Guest(BaseModel):
 class GeoAddress(BaseModel):
     """A location for an event."""
 
-    address: str | None = None
-    city: str | None = None
-    region: str | None = None
-    country: str | None = None
-    city_state: str | None = None
-    full_address: str | None = None
-    google_maps_place_id: str | None = None
-    apple_maps_place_id: str | None = None
+    type: str = "google"
+    place_id: str | None = None
     description: str | None = None
 
 
@@ -88,7 +81,7 @@ async def create_event(
     start_at: str,
     location: GeoAddress,
     end_at: str | None = None,
-    description: str | None = None,
+    description_md: str | None = None,
     cover_url: str | None = None,
 ) -> dict[str, Any]:
     """Create a new Luma event.
@@ -98,7 +91,7 @@ async def create_event(
         start_at: Start time in ISO 8601 format (e.g., "2024-12-31T23:59:00Z")
         location: Event location with place_id (Google Maps) and optional description
         end_at: End time in ISO 8601 format (optional)
-        description: Event description (optional)
+        description_md: Event description in Markdown format (optional)
         cover_url: URL for the event cover image (optional)
 
     Returns:
@@ -114,8 +107,8 @@ async def create_event(
 
     if end_at:
         payload["end_at"] = end_at
-    if description:
-        payload["description"] = description
+    if description_md:
+        payload["description_md"] = description_md
     if cover_url:
         payload["cover_url"] = cover_url
 
@@ -132,14 +125,14 @@ async def get_event(event_id: str) -> dict[str, Any]:
     Returns:
         The event data or an error message
     """
-    return await make_luma_request("GET", "/event/get", params={"api_id": event_id})
+    return await make_luma_request("GET", "/event/get", params={"id": event_id})
 
 
 @mcp.tool()
 async def update_event(
     event_id: str,
     name: str | None = None,
-    description: str | None = None,
+    description_md: str | None = None,
     start_at: str | None = None,
     end_at: str | None = None,
     cover_url: str | None = None,
@@ -150,7 +143,7 @@ async def update_event(
     Args:
         event_id: The unique identifier of the event to update (api_id)
         name: New title for the event (optional)
-        description: New description for the event (optional)
+        description_md: New description in Markdown format for the event (optional)
         start_at: New start time in ISO 8601 format (optional)
         end_at: New end time in ISO 8601 format (optional)
         cover_url: New URL for the event cover image (optional)
@@ -159,12 +152,12 @@ async def update_event(
     Returns:
         The updated event data or an error message
     """
-    payload: dict[str, Any] = {"api_id": event_id}
+    payload: dict[str, Any] = {"event_api_id": event_id}
 
     if name is not None:
         payload["name"] = name
-    if description is not None:
-        payload["description"] = description
+    if description_md is not None:
+        payload["description_md"] = description_md
     if start_at is not None:
         payload["start_at"] = start_at
     if end_at is not None:
