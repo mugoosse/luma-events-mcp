@@ -27,7 +27,7 @@ reviewed need for mutating Luma data.
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/montaguegabe/luma-events-mcp.git
+git clone https://github.com/mugoosse/luma-events-mcp.git
 cd luma-events-mcp
 uv sync
 ```
@@ -71,7 +71,7 @@ claude mcp add luma --transport stdio --scope local \
   -e LUMA_DEFAULT_CALENDAR_ID=your-calendar-id \
   -e LUMA_READ_ONLY=true \
   -e LUMA_ENABLE_WRITE_TOOLS=false \
-  -- uv --directory /absolute/path/to/luma-mcp run python -m luma
+  -- uv --directory /absolute/path/to/luma-events-mcp run python -m luma
 ```
 
 If you do not want a default calendar, omit the
@@ -90,7 +90,7 @@ claude mcp add luma --transport stdio --scope project \
   -e 'LUMA_DEFAULT_CALENDAR_ID=${LUMA_DEFAULT_CALENDAR_ID:-}' \
   -e LUMA_READ_ONLY=true \
   -e LUMA_ENABLE_WRITE_TOOLS=false \
-  -- uv --directory /absolute/path/to/luma-mcp run python -m luma
+  -- uv --directory /absolute/path/to/luma-events-mcp run python -m luma
 ```
 
 Use a user-scoped install instead of a project-scoped install if you want the
@@ -101,7 +101,7 @@ claude mcp add luma --transport stdio --scope user \
   -e LUMA_API_KEY=your-luma-api-key \
   -e LUMA_READ_ONLY=true \
   -e LUMA_ENABLE_WRITE_TOOLS=false \
-  -- uv --directory /absolute/path/to/luma-mcp run python -m luma
+  -- uv --directory /absolute/path/to/luma-events-mcp run python -m luma
 ```
 
 Hermes example:
@@ -112,7 +112,7 @@ mcp_servers:
     command: "uv"
     args:
       - "--directory"
-      - "/absolute/path/to/luma-mcp"
+      - "/absolute/path/to/luma-events-mcp"
       - "run"
       - "python"
       - "-m"
@@ -137,7 +137,7 @@ Claude Desktop style example:
       "command": "uv",
       "args": [
         "--directory",
-        "/absolute/path/to/luma-mcp",
+        "/absolute/path/to/luma-events-mcp",
         "run",
         "python",
         "-m",
