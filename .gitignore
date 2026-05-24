@@ -168,6 +168,9 @@ ENV/
 env.bak/
 venv.bak/
 
+# Local MCP server config (contains LUMA_API_KEY and other secrets)
+.mcp.json
+
 # Spyder project settings
 .spyderproject
 .spyproject
